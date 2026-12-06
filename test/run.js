@@ -25,7 +25,8 @@ var tests = [
   require('./stream/venueFilter'),
   require('./util/parseSemicolonDelimitedValues'),
   require('./util/layerClassifier'),
-  require('./util/resolveFeatures')
+  require('./util/resolveFeatures'),
+  require('./util/importVenues')
 ];
 
 tests.map(function(t) {

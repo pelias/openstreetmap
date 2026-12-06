@@ -111,6 +111,20 @@ module.exports.tests.parser = function(test, common) {
     t.equal(conf.importVenues, expected.importVenues, 'disable importVenues');
     t.end();
   });
+
+  test('Disable venues import with the top-level setting', function(t) {
+    var localFakeGeneratedConfig = JSON.parse(JSON.stringify(fakeGeneratedConfig));
+    var localFakeConfig = {
+      generate: function fakeGenerate() {
+        return localFakeGeneratedConfig;
+      }
+    };
+    var pbf = proxyquire('../../stream/pbf', {'pelias-config': localFakeConfig});
+    localFakeGeneratedConfig.imports.openstreetmap.importVenues = false;
+    var conf = pbf.config();
+    t.equal(conf.importVenues, false, 'disable importVenues');
+    t.end();
+  });
 };
 
 module.exports.all = function (tape, common) {

@@ -6,7 +6,7 @@ const Joi = require('joi');
 // datapath: string (required)
 // leveldbpath: string (required)
 // import: array of objects containing filename (optional)
-// importVenues: boolean (optional)
+// importVenues: boolean (optional, defaults to true)
 // download: array of objects containing sourceURL (optional)
 // deduplicate: boolean (optional)
 // parallelism: integer >= 1 (optional, defaults to 1)
@@ -17,11 +17,12 @@ module.exports = Joi.object().keys({
       leveldbpath: Joi.string(),
       import: Joi.array().items(Joi.object().keys({
         filename: Joi.string(),
-        importVenues: Joi.boolean().default(true).truthy('yes').falsy('no').insensitive(true)
+        importVenues: Joi.boolean().truthy('yes').falsy('no').insensitive(true)
       }).requiredKeys('filename').unknown(true)),
       download: Joi.array().items(Joi.object().keys({
         sourceURL: Joi.string()
       }).requiredKeys('sourceURL').unknown(true)),
+      importVenues: Joi.boolean().truthy('yes').falsy('no').insensitive(true),
       deduplicate: Joi.boolean(),
       parallelism: Joi.number().integer().min(1).default(1),
       addressTags: Joi.array().items(Joi.string()),
