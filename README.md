@@ -143,7 +143,9 @@ Defaults to `tmp`.
 
 #### `imports.openstreetmap.importVenues`
 
-By default, the OSM importer imports both venue records and addresses. If set to false, only address records will be imported.
+By default, the OSM importer imports both venue records and addresses. If set to false, only address records will be imported. The setting applies to every file in `imports.openstreetmap.import`.
+
+Older configs set `importVenues` on an entry of `imports.openstreetmap.import`. That is still read from the first entry when the top-level setting is missing, but it is deprecated and logs a warning.
 
 You can also disable venue import by setting `imports.openstreetmap.layers.venue` to an empty value.
 

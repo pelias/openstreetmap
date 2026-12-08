@@ -12,12 +12,11 @@
 
 const through = require('through2');
 const settings = require('pelias-config').generate(require('../schema'));
+const importVenues = require('../util/importVenues');
 
 module.exports = function() {
-  const importVenues = settings.imports.openstreetmap.import[0].importVenues;
-
   // passthrough when venues are enabled (default)
-  if (importVenues !== false) {
+  if (importVenues(settings.imports.openstreetmap)) {
     return through.obj();
   }
 

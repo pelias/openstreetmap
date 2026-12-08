@@ -82,6 +82,33 @@ module.exports.tests.importVenues_false = function(test, common) {
   });
 };
 
+module.exports.tests.top_level_setting = function(test, common) {
+  test('top-level importVenues: false drops venue records', function(t) {
+    const venueFilter = proxyquire('../../stream/venueFilter', {
+      'pelias-config': {
+        generate: () => ({
+          imports: {
+            openstreetmap: {
+              importVenues: false,
+              import: [{ filename: 'test.pbf' }]
+            }
+          }
+        })
+      }
+    });
+    const stream = venueFilter();
+    const results = [];
+    stream.pipe(through.obj((doc, enc, next) => { results.push(doc); next(); }));
+    stream.write(makeDoc('address'));
+    stream.write(makeDoc('venue'));
+    stream.end(() => {
+      t.equal(results.length, 1, 'only address record passed through');
+      t.equal(results[0].getLayer(), 'address', 'correct record kept');
+      t.end();
+    });
+  });
+};
+
 module.exports.all = function(tape, common) {
   function test(name, testFunction) {
     return tape('venueFilter: ' + name, testFunction);

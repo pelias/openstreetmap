@@ -8,6 +8,7 @@ var fs = require('fs'),
     pbf2json = require('pbf2json'),
     settings = require('pelias-config').generate(require('../schema')),
     resolveFeatures = require('../util/resolveFeatures'),
+    importVenues = require('../util/importVenues'),
     path = require('path');
 
 // Create a new pbf parser stream
@@ -45,7 +46,7 @@ function config(opts){
   // Use default parser tags
   if(!opts.tags){
     // check if we import venues
-    opts.importVenues = settings.imports.openstreetmap.import[0].importVenues;
+    opts.importVenues = importVenues(settings.imports.openstreetmap);
     const features = resolveFeatures(settings);
     const layerTags = opts.importVenues === false ?
       [] :

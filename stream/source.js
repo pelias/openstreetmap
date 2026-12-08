@@ -21,6 +21,7 @@ const { pipeline, Readable } = require('stream');
 const pbf = require('./pbf');
 const ndjson = require('../parallel/ndjson');
 const logger = require('pelias-logger').get('openstreetmap');
+const importVenues = require('../util/importVenues');
 
 const JSON_EXTENSIONS = ['.ndjson', '.ldjson', '.jsonl'];
 const GZIP_EXTENSION = '.gz';
@@ -47,8 +48,8 @@ function isJsonSource(file) {
 function warnIgnoredOptions(conf) {
   if (conf.importVenues === false) {
     logger.warn(
-      `importVenues is ignored for ${path.basename(conf.file)}: which tags were ` +
-      'extracted was decided when the file was generated'
+      `importVenues does not change which tags are read from ${path.basename(conf.file)}, ` +
+      'they were chosen when the file was generated; its venue records are still dropped'
     );
   }
 }
@@ -89,7 +90,7 @@ function importConfigs(osm) {
   return osm.import.map((entry) => ({
     file: path.join(osm.datapath, entry.filename),
     leveldb: osm.leveldbpath,
-    importVenues: entry.importVenues
+    importVenues: importVenues(osm)
   }));
 }
 
